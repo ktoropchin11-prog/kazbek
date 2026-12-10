@@ -316,16 +316,24 @@ h2{font-size:clamp(40px,6vw,60px);font-weight:800;text-transform:uppercase}
 .lists div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .lists h3{font-size:20px;margin-bottom:8px}.lists ul{margin:0;padding-left:20px;font-size:15px}
 .why{color:var(--soft);font-size:15px;max-width:30em}
+.pk{display:grid;gap:12px;margin-top:16px}.pkc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}.pkc.hot{border-color:var(--sun)}
+.pkn{font-weight:700;font-size:15px}.pkc .big{font-size:clamp(44px,6vw,64px)}.pkd{color:var(--soft);font-size:14px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}.opt>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.opt span{font:700 22px 'Sofia Sans Extra Condensed',sans-serif;color:var(--sun);white-space:nowrap}.opt p{margin:4px 0 0;font-size:14px;color:var(--soft)}
 @media(max-width:760px){.price .wrap,.lists{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band price" id="price">
   <div class="wrap">
     <div>
       <h2>Сколько стоит</h2>
-      <div class="big" id="priceNum" style="margin-top:14px">100 000 ₽</div>
-      <p style="margin:4px 0 14px">с человека · июль — сентябрь · сбор во Владикавказе в 9:00</p>
+      <div class="pk">
+        <div class="pkc rv"><div class="pkn">Восхождение</div><div class="big" id="priceNum">100 000 ₽</div><div class="pkd">9 дней · сразу на маршрут</div></div>
+        <div class="pkc hot rv"><div class="pkn">Акклиматизация + восхождение</div><div class="big">125 000 ₽</div><div class="pkd">13 дней · ещё 4 дня акклиматизационных выходов до 3500 м перед основной программой. Больше шансов дойти до вершины, и день выходит дешевле</div></div>
+      </div>
+      <p style="margin:12px 0 14px">с человека · июль — сентябрь · сбор во Владикавказе в 9:00</p>
       <p class="why">В цене всё, кроме дороги до Владикавказа: гид на каждых троих, спутниковая связь, снаряжение, базовая страховка, пропуск в погранзону и трансферы. Без доплат на месте.</p>
-      <div class="rv" style="margin-top:18px;background:var(--card);border:1px solid var(--sun);border-radius:14px;padding:16px 18px"><h3 style="font-size:22px">Расширенная страховка — +5 000 ₽</h3><p style="margin:6px 0 0;font-size:15px;color:var(--soft)">По желанию. Полис для альпинизма на высотах до 5500 м: поисково-спасательные работы и эвакуация вертолётом, лечение в больнице, выплаты при инвалидности и гибели в результате несчастного случая. Оформляем вместе с бронью.</p></div>
+      <h3 class="rv" style="font-size:24px;margin:22px 0 10px">Дополнительно</h3>
+      <div class="opt rv"><div><b>Расширенная страховка</b><span>+5 000 ₽</span></div><p>Полис для альпинизма до 5500 м: поисково-спасательные работы и эвакуация вертолётом, лечение, выплаты при инвалидности и гибели в результате несчастного случая.</p></div>
+      <div class="opt rv"><div><b>Подготовка к восхождению</b><span>+15 000 ₽</span></div><p>Индивидуальная программа тренировок на 8 недель под ваш уровень, связь с гидом всё это время, разбор снаряжения по видеосвязи перед выездом.</p></div>
     </div>
     <div class="lists">
       <div class="rv"><h3>Входит</h3><ul><li>Гиды, один на трёх участников</li><li>Трёхразовое питание на маршруте</li><li>Палатки, газ, рации, спутниковый телефон</li><li>Ледоруб, кошки, система, каска</li><li>Базовая страховка от несчастного случая</li><li>Пропуск в погранзону, регистрация в МЧС</li><li>Трансфер Владикавказ — Кармадон — Владикавказ</li></ul></div>
@@ -342,6 +350,8 @@ h2{font-size:clamp(40px,6vw,60px);font-weight:800;text-transform:uppercase}
 .book input,.book select{font:16px 'Onest';padding:12px 14px;min-height:48px;border-radius:10px;border:1px solid #2c4c57;background:#123441;color:#fff}
 .book input:focus,.book select:focus,.book button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .book button{min-height:52px;border:0;border-radius:12px;background:var(--sun);color:#1b0f08;font:700 18px 'Sofia Sans Extra Condensed';text-transform:uppercase;cursor:pointer}
+.ck{display:flex!important;align-items:center;gap:10px;min-height:44px;font-size:16px!important;color:#eef4f3!important}.ck input{width:22px;height:22px;min-height:0;accent-color:#e8743b}
+.sum{font:700 26px 'Sofia Sans Extra Condensed',sans-serif;color:#f2a06b}
 .msg{display:none;background:#123441;border:1px solid var(--sun);border-radius:12px;padding:14px 16px}
 footer{padding:22px max(5vw,16px);font-size:13px;color:var(--soft);text-align:center}
 </style>
@@ -351,11 +361,51 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--soft);text-align:ce
     <p style="color:#c8d8d6">Форма показывает, как работала бы бронь. Это учебная страница: введённые данные никуда не отправляются и не сохраняются (см. <a href="#legal" style="color:#f2a06b">политику конфиденциальности</a>).</p>
     <form id="f">
       <label for="n">Имя<input id="n" autocomplete="off" required></label>
+      <label for="pkg">Программа<select id="pkg"><option>Восхождение — 9 дней, 100 000 ₽</option><option>Акклиматизация + восхождение — 13 дней, 125 000 ₽</option></select></label>
       <label for="d">Заезд<select id="d"><option>1–9 июля</option><option>15–23 июля</option><option>1–9 августа</option><option>15–23 августа</option><option>5–13 сентября</option></select></label>
-      <label for="e">Опыт в горах<select id="e"><option>Был на Эльбрусе или другой 4–5-тысячнике</option><option>Ходил в походы, высоко не был</option><option>Опыта нет</option></select></label>
+      <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend style="font-size:14px;color:#c8d8d6;margin-bottom:6px">Дополнительно</legend>
+        <label class="ck"><input type="checkbox" id="o1"> Расширенная страховка, +5 000 ₽</label>
+        <label class="ck"><input type="checkbox" id="o2"> Подготовка к восхождению, +15 000 ₽</label>
+      </fieldset>
+      <label for="e">Опыт в горах<select id="e"><option>Был на Эльбрусе или другом 4–5-тысячнике</option><option>Ходил в походы, высоко не был</option><option>Опыта нет</option><option value="own">Свой вариант</option></select></label>
+      <label for="eo" id="eol" hidden>Расскажите о своём опыте<textarea id="eo" rows="3" style="font:16px Onest,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #2c4c57;background:#123441;color:#fff;resize:vertical"></textarea></label>
+      <div class="sum" id="sum"></div>
       <button type="submit">Проверить</button>
       <div class="msg" id="m" role="status"></div>
     </form>
+  </div>
+</section>
+<style>
+.cont{background:var(--deep);color:#eef4f3;border-top:1px solid #1d3f4b}
+.cont .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
+.cont h2{color:#fff}.cont ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;font-size:18px}
+.cont li span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#8fb3b0}
+.cont a{color:#fff;text-decoration:none;border-bottom:1px solid #e8743b}
+.tgq{background:#fff;padding:14px;border-radius:16px;text-align:center;color:#0e2a35;font-size:13px;font-weight:600}
+.soc{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.soc span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#123441;border:1px solid #2c4c57}
+.soc svg{width:24px;height:24px;fill:#eef4f3}
+.meta{font-size:12px;color:#8fb3b0;margin-top:12px;max-width:40em}
+@media(max-width:760px){.cont .wrap{grid-template-columns:minmax(0,1fr)}.tgq{justify-self:start}}
+</style>
+<section class="band cont" id="contacts">
+  <div class="wrap">
+    <div>
+      <h2 class="rv">Связаться</h2>
+      <ul class="rv">
+        <li><span>Телефон</span><a href="tel:+79836035787">+7 (983) 603-57-87</a></li>
+        <li><span>Telegram</span><a href="https://t.me/Jayward_void">@Jayward_void</a></li>
+        <li><span>Почта</span><a href="mailto:ktoropchin11@mail.ru">ktoropchin11@mail.ru</a></li>
+      </ul>
+      <div class="soc rv" aria-label="Мы в соцсетях">
+        <span title="Telegram"><svg viewBox="0 0 24 24" aria-label="Telegram" role="img"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.3l-4.7-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg></span>
+        <span title="ВКонтакте"><svg viewBox="0 0 24 24" aria-label="ВКонтакте" role="img"><path d="M12.8 18c-6 0-9.4-4.1-9.5-11h3c.1 5 2.3 7.2 4.1 7.6V7h2.8v4.3c1.8-.2 3.6-2.2 4.2-4.3h2.8c-.5 2.6-2.4 4.6-3.8 5.4 1.4.7 3.6 2.4 4.4 5.6h-3.1c-.7-2.1-2.4-3.8-4.5-4V18h-.4z"/></svg></span>
+        <span title="YouTube"><svg viewBox="0 0 24 24" aria-label="YouTube" role="img"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1.1 12c0 1.6.1 3.2.4 4.8a2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2c.3-1.6.4-3.2.4-4.8s-.1-3.2-.4-4.8zM9.8 15.1V8.9l5.6 3.1-5.6 3.1z"/></svg></span>
+        <span title="Instagram*"><svg viewBox="0 0 24 24" aria-label="Instagram" role="img"><path d="M12 7.4A4.6 4.6 0 1 0 12 16.6 4.6 4.6 0 0 0 12 7.4zm0 7.6a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.8-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 7.2c-.1-1.6-.4-3-1.6-4.2S17.6 1.5 16 1.4c-1.7-.1-6.4-.1-8 0-1.6.1-3 .4-4.2 1.6S2.2 5.6 2.1 7.2c-.1 1.6-.1 6.4 0 8 .1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2 9.7a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.2.4s-4.1.1-5.2-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.2s-.1-4.1.4-5.2a3 3 0 0 1 1.7-1.7c1.2-.5 4-.4 5.2-.4s4.1-.1 5.2.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.2s.1 4.1-.4 5.2z"/></svg></span>
+      </div>
+      <p class="meta">* Instagram принадлежит компании Meta Platforms Inc., деятельность которой признана экстремистской и запрещена на территории Российской Федерации.</p>
+    </div>
+    <div class="tgq rv"><svg viewBox="0 0 25 25" width="168" height="168" role="img" aria-label="QR-код на Telegram @Jayward_void" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM24 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM9 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM8 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z" fill="#0e2a35"/></svg><div style="margin-top:8px">Написать в Telegram</div></div>
   </div>
 </section>
 <style>
@@ -388,7 +438,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--soft);text-align:ce
         <li>Шрифты и изображения встроены в саму страницу и не загружаются со сторонних серверов.</li>
         <li>Хостинг, на котором размещён сайт, может вести технические журналы (IP-адрес, время запроса) по своим правилам. Владелец сайта к этим журналам доступа не имеет.</li>
       </ul>
-      <p>Поскольку персональные данные не обрабатываются, согласие на их обработку не запрашивается. Вопросы по этой политике — владельцу сайта по телефону +7 (983) 603-57-87.</p>
+      <p>Поскольку персональные данные не обрабатываются, согласие на их обработку не запрашивается. Вопросы по этой политике — владельцу сайта: +7 (983) 603-57-87, ktoropchin11@mail.ru.</p>
     </div></details>
 
     <details class="rv"><summary>Сведения о людях на сайте</summary><div class="txt"><p>На сайте указан только владелец проекта — К. И. Торопчин, с его согласия. Других реальных людей на сайте нет.</p></div></details>
@@ -415,12 +465,15 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--soft);text-align:ce
   if(!reduce&&word){let raf=0;addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=poster.getBoundingClientRect();const p=Math.max(-1,Math.min(1,r.top/innerHeight));word.style.translate='0 '+(p*-60)+'px'})},{passive:true})}
 
 
-  const f=document.getElementById('f'),m=document.getElementById('m');
+  const f=document.getElementById('f'),m=document.getElementById('m'),$=id=>document.getElementById(id);
+  const calc=()=>{const t=($('pkg').selectedIndex?125000:100000)+($('o1').checked?5000:0)+($('o2').checked?15000:0);$('sum').textContent='Итого: '+t.toLocaleString('ru-RU')+' ₽';return t};
+  ['pkg','o1','o2'].forEach(id=>$(id).addEventListener('change',calc));calc();
+  $('e').addEventListener('change',()=>{$('eol').hidden=$('e').value!=='own'});
   f.addEventListener('submit',e=>{
     e.preventDefault();
-    const name=document.getElementById('n').value.trim(),exp=document.getElementById('e').selectedIndex;
-    const tip=exp===2?'Без опыта на Казбек с севера мы бы не взяли: сначала поход выходного дня и Эльбрус.':'По опыту подходишь.';
-    m.textContent=(name?name+', ':'')+tip+' Но это учебный проект — тур не продаётся, заявка не отправлена.';
+    const name=$('n').value.trim(),exp=$('e').selectedIndex;
+    const tip=exp===2?'Без опыта на Казбек с севера мы бы не взяли: сначала поход выходного дня и Эльбрус.':exp===3?'Гид посмотрит ваш опыт и ответит, подходите ли вы.':'По опыту подходишь.';
+    m.textContent=(name?name+', ':'')+tip+' Сумма: '+calc().toLocaleString('ru-RU')+' ₽. Но это учебный проект — тур не продаётся, заявка не отправлена.';
     m.style.display='block';
   });
   watch();
