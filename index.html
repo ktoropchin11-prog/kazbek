@@ -458,22 +458,30 @@ body{background:var(--bg) url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDov
 .pcols li.new{list-style:none;margin-left:-18px;padding-left:18px;position:relative;font-weight:600}.pcols li.new::before{content:"+";position:absolute;left:2px;color:var(--sun);font-weight:800}
 .pvf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}.pvf b{color:var(--ink);font:800 16px 'Literata',serif}
 .nofit{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}.nofit h3{font-size:20px;margin-bottom:8px}.nofit ul{margin:0;padding-left:20px;font-size:15px}
-@media(max-width:760px){.price .wrap{display:flex;flex-direction:column}.price .wrap>div:first-child{display:contents}.price .wrap>div:last-child{order:5;width:100%}.price .opt,.price .wrap>div:first-child>h3{order:6}}
+@media(max-width:760px){.price .wrap{display:flex;flex-direction:column}.price .wrap>div:first-child{display:contents}.price .wrap>div:first-child>*{order:4}.price .wrap>div:first-child>h2,.price .wrap>div:first-child>.pk,.price .wrap>div:first-child>.pnote{order:1}.price .wrap>div:last-child{order:3;width:100%}}
 @media(max-width:560px){.pcols{grid-template-columns:minmax(0,1fr)}.pstrip i{font-size:10px;height:26px}}
 .opt{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}.opt>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.opt span{font:700 22px 'Literata',serif;color:var(--sun);white-space:nowrap}.opt p{margin:4px 0 0;font-size:14px;color:var(--soft)}
 .prep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.prc{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}.prh{display:flex;flex-direction:column;gap:2px}.prh b{font:800 19px 'Literata',serif}.prh span{font:700 20px 'Literata',serif;color:var(--sun);white-space:nowrap}.prw{margin:2px 0 8px;font-size:14px;color:var(--soft)}.prc ul{margin:0;padding-left:18px;font-size:14px}.prc li{margin-bottom:4px}@media(max-width:560px){.prep{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.price .wrap,.lists{grid-template-columns:minmax(0,1fr)}}
+.pk{margin-top:20px}
+.pkc{position:relative;padding-right:56px}
+.pkc::after{content:"";position:absolute;right:18px;top:18px;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:var(--card);transition:all .25s}
+.pkc:hover::after{border-color:var(--sun)}
+.pkc.on::after{border-color:var(--sun);background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230e2a30' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;transform:scale(1.08)}
+.pka1{display:none}.pkc.on .pka0{display:none}.pkc.on .pka1{display:inline}
+.pkc.on::before{content:"";position:absolute;right:-12px;top:50%;width:20px;height:20px;background:inherit;border-right:2px solid var(--sun);border-top:2px solid var(--sun);transform:translateY(-50%) rotate(45deg)}
+@media(max-width:760px){.pkc.on::before{display:none}}
+.pkc:not(.on){opacity:.82}.pkc:not(.on):hover{opacity:1}
 </style>
 <section class="band price" id="price">
   <div class="wrap">
     <div>
       <h2>Сколько стоит</h2>
-      <p class="phint">Нажми на программу — покажем, что в неё входит.</p>
       <div class="pk" role="tablist" aria-label="Программы">
-        <button class="pkc on" role="tab" aria-selected="true" aria-controls="pview" data-p="0"><span class="pkn">Восхождение</span><span class="big cnt" data-n="100000">100 000 ₽</span><span class="pkd">9 дней · сразу на маршрут</span><span class="pka">Что входит →</span></button>
-        <button class="pkc" role="tab" aria-selected="false" aria-controls="pview" data-p="1"><span class="pkn">Акклиматизация + восхождение</span><span class="big cnt" data-n="125000">125 000 ₽</span><span class="pkd">13 дней · сначала 4 дня привыкаем к высоте</span><span class="pka">Что входит →</span></button>
+        <button class="pkc on" role="tab" aria-selected="true" aria-controls="pview" data-p="0"><span class="pkn">Восхождение</span><span class="big cnt" data-n="100000">100 000 ₽</span><span class="pkd">9 дней · сразу на маршрут</span><span class="pka"><span class="pka0">Что входит →</span><span class="pka1">Смотришь эту программу</span></span></button>
+        <button class="pkc" role="tab" aria-selected="false" aria-controls="pview" data-p="1"><span class="pkn">Акклиматизация + восхождение</span><span class="big cnt" data-n="125000">125 000 ₽</span><span class="pkd">13 дней · сначала 4 дня привыкаем к высоте</span><span class="pka"><span class="pka0">Что входит →</span><span class="pka1">Смотришь эту программу</span></span></button>
       </div>
-      <p style="margin:12px 0 14px">с человека, если снаряжение своё (с прокатом — на 23 000 ₽ дороже) · июль — сентябрь · сбор во Владикавказе в 9:00</p>
+      <p class="pnote" style="margin:12px 0 14px">с человека, если снаряжение своё (с прокатом — на 23 000 ₽ дороже) · июль — сентябрь · сбор во Владикавказе в 9:00</p>
       <h3 class="rv" style="font-size:24px;margin:22px 0 10px">Дополнительно</h3>
       <div class="opt rv"><div><b>Расширенная страховка</b><span>+5 000 ₽</span></div><p>Полис для альпинизма до 5500 м: поисково-спасательные работы и эвакуация вертолётом, лечение, выплаты при инвалидности и гибели в результате несчастного случая.</p></div>
       <h3 class="rv" style="font-size:24px;margin:26px 0 4px">Подготовка до выезда</h3>
