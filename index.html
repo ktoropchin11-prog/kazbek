@@ -225,6 +225,22 @@ body{background:var(--bg) url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDov
 .totop svg{width:22px;height:22px;transition:transform .2s}.totop:hover svg{transform:translateY(-3px)}
 .drawer.on~.totop,body.dr .totop{opacity:0;pointer-events:none}
 </style>
+<style>
+.ck input{flex:0 0 22px}
+.book select{text-overflow:ellipsis;padding-right:36px}
+.mbar{display:none}
+@media(max-width:760px){
+  .fab,.totop{display:none!important}
+  .mbar{display:flex;position:fixed;left:0;right:0;top:0;z-index:40;height:54px;padding:0 12px 0 16px;align-items:center;justify-content:space-between;background:rgba(14,42,53,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1);transform:translateY(-100%);transition:transform .3s}
+  .mbar.show{transform:none}
+  .mbar .brand{text-decoration:none;font-size:16px}
+  .mbar .burger{padding:7px 12px 7px 9px;font-size:13px}
+  .cont .socw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+  .cont .socw .lbl,.cont .socw .meta{grid-column:1/-1}
+  .si{font-size:14px}
+  html{scroll-padding-top:60px}
+}
+</style>
 </head>
 <body>
 
@@ -284,6 +300,7 @@ body{background:var(--bg) url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDov
   </div>
   <div class="hcred">Фото: MaxBenidze, CC BY-SA 4.0</div>
 </header>
+<div class="mbar"><a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 8l4 6 3-4 6 10z" fill="#2bb3a8"/><path d="m9 8 1.6 2.7L9 10l-1.5 1.1z" fill="#fff"/></svg>Казбек с севера</a><button class="burger mb" type="button" aria-controls="drawer" aria-expanded="false"><span class="bl"><i></i><i></i><i></i></span>Разделы</button></div>
 <button class="burger fab" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Разделы"><span class="bl"><i></i><i></i><i></i></span></button>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Разделы страницы" aria-hidden="true">
@@ -568,15 +585,15 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--soft);text-align:ce
     <p style="color:#d6e4e2">Форма показывает, как работала бы бронь. Это учебная страница: введённые данные никуда не отправляются и не сохраняются (см. <a href="#legal" style="color:#7fd8cf">политику конфиденциальности</a>).</p>
     <form id="f">
       <label for="n">Имя<input id="n" autocomplete="off" required></label>
-      <label for="pkg">Программа<select id="pkg"><option>Восхождение — 9 дней, 100 000 ₽</option><option>Акклиматизация + восхождение — 13 дней, 125 000 ₽</option></select></label>
-      <label for="o2">Подготовка<select id="o2"><option>Без подготовки</option><option>За полгода, +55 000 ₽</option><option>За год, +130 000 ₽</option></select></label>
+      <label for="pkg">Программа<select id="pkg"><option>9 дней — 100&nbsp;000&nbsp;₽</option><option>13 дней — 125&nbsp;000&nbsp;₽</option></select></label>
+      <label for="o2">Подготовка<select id="o2"><option>Без подготовки</option><option>За полгода, +55&nbsp;000&nbsp;₽</option><option>За год, +130&nbsp;000&nbsp;₽</option></select></label>
       <label for="d">Заезд<select id="d"><option>1–9 июля</option><option>15–23 июля</option><option>1–9 августа</option><option>15–23 августа</option><option>5–13 сентября</option></select></label>
       <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend style="font-size:14px;color:#d6e4e2;margin-bottom:6px">Дополнительно</legend>
-        <label class="ck"><input type="checkbox" id="o1"> Расширенная страховка, +5 000 ₽</label>
+        <label class="ck"><input type="checkbox" id="o1"> <span>Расширенная страховка, +5&nbsp;000&nbsp;₽</span></label>
         
-        <label class="ck"><input type="checkbox" id="o3"> Прокат снаряжения, +23 000 ₽ / +29 000 ₽ с акклиматизацией</label>
+        <label class="ck"><input type="checkbox" id="o3"> <span>Прокат снаряжения, +<span id="rentP">23&nbsp;000</span>&nbsp;₽</span></label>
       </fieldset>
-      <label for="e">Опыт в горах<select id="e"><option>Был на Эльбрусе или другом 4–5-тысячнике</option><option>Ходил в походы, высоко не был</option><option>Опыта нет</option><option value="own">Свой вариант</option></select></label>
+      <label for="e">Опыт в горах<select id="e"><option>Был выше 4000 м (Эльбрус и др.)</option><option>Ходил в походы, высоко не был</option><option>Опыта нет</option><option value="own">Свой вариант</option></select></label>
       <label for="eo" id="eol" hidden>Расскажите о своём опыте<textarea id="eo" rows="3" style="font:16px 'IBM Plex Sans',sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #3d6878;background:#235364;color:#fff;resize:vertical"></textarea></label>
       <div class="sum" id="sum"></div>
       <button type="submit">Проверить</button>
@@ -704,14 +721,17 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--soft);text-align:ce
   addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('on'))openD(false)});
   drawer.addEventListener('click',e=>{if(e.target.closest('a'))openD(false)});
   const secs=['top','route','photos','team','price','book','contacts','legal'].map(id=>$(id));
-  const totop=document.querySelector('.totop');totop.addEventListener('click',()=>{scrollTo({top:0,behavior:reduce?'auto':'smooth'});document.querySelector('.hero .burger').focus({preventScroll:true})});
-  const spy=()=>{fab.classList.toggle('show',scrollY>innerHeight*0.6);totop.classList.toggle('show',scrollY>innerHeight*1.5);let cur='top';for(const el of secs)if(el&&el.getBoundingClientRect().top<innerHeight*0.35)cur=el.id;drawer.querySelectorAll('a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+cur))};
+  const totop=document.querySelector('.totop'),mbar=document.querySelector('.mbar');totop.addEventListener('click',()=>{scrollTo({top:0,behavior:reduce?'auto':'smooth'});document.querySelector('.hero .burger').focus({preventScroll:true})});
+  const spy=()=>{fab.classList.toggle('show',scrollY>innerHeight*0.6);mbar.classList.toggle('show',scrollY>innerHeight*0.6);totop.classList.toggle('show',scrollY>innerHeight*1.5);let cur='top';for(const el of secs)if(el&&el.getBoundingClientRect().top<innerHeight*0.35)cur=el.id;drawer.querySelectorAll('a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+cur))};
   addEventListener('scroll',spy,{passive:true});spy();
   const R=[["День 1 · Кармадон","около 1600 м","Alexxx1979, CC BY-SA 4.0"],["День 2 · Горячие ванны","2300 м","DN15R, CC BY-SA 4.0"],["День 3 · Ледник Майли","3000 м · ущелье Геналдона","Олег Слесарев, CC BY-SA 4.0"],["День 4 · Стоянка «Кресты»","3500 м","UG-GE, CC BY-SA 4.0"],["День 5 · Плато и пик ОЖД","4200–4271 м","Martin Cígler, CC BY-SA 3.0"],["День 6 · Вершина","5033 м","MaxBenidze, CC BY-SA 4.0"],["День 7 · Запас на погоду","ждём окно на плато, 4200 м","UG-GE, CC BY-SA 4.0"],["Дни 8–9 · Домой","вечер в горячих ваннах, трансфер во Владикавказ","DN15R, CC BY-SA 4.0"]];
   const NT=["","","","","","","Если в день 6 погода не пускает, штурм переносим сюда. Если вершина уже взята — отдых и не спеша вниз.","Спускаемся тем же путём, ночуем у горячих ванн. На девятый день по дороге во Владикавказ останавливаемся у мемориала погибшим при сходе ледника Колка в 2002 году."];
   const pick=k=>{document.querySelectorAll('#rimg img').forEach(i=>i.classList.toggle('on',+i.dataset.k===k));document.querySelectorAll('#days .day').forEach(b=>{const on=+b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('rcapT').textContent=R[k][0];$('rcapS').textContent=R[k][1];$('rcred').textContent='Фото: '+R[k][2];document.querySelectorAll('#strip9 .sc').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));$('ninet').textContent=NT[k]||'Нажми на 7 или 8–9, чтобы посмотреть, что в эти дни.'};
   $('strip9').addEventListener('click',e=>{const b=e.target.closest('.sc');if(b){pick(+b.dataset.k);if(innerWidth<860)$('rimg').scrollIntoView({behavior:'smooth',block:'center'})}});
   document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(b)pick(+b.dataset.k)});
+  const D9=['1–9 июля','15–23 июля','1–9 августа','15–23 августа','5–13 сентября'],D13=['27 июня – 9 июля','11–23 июля','28 июля – 9 августа','11–23 августа','1–13 сентября'];
+  const relabel=()=>{const k=$('pkg').selectedIndex;[...$('d').options].forEach((o,i)=>o.textContent=(k?D13:D9)[i]);$('rentP').textContent=k?'29\u00a0000':'23\u00a0000'};
+  $('pkg').addEventListener('change',relabel);
   ['pkg','o1','o2','o3'].forEach(id=>$(id).addEventListener('change',calc));calc();
   const BASE_IN=['Гиды, один на трёх участников','Трёхразовое питание: до 3000 м — горячее из долгохранящихся продуктов, выше — сублиматы','Усы самостраховки и карабины','Палатки, газ, рации, спутниковый телефон','Базовая страховка от несчастного случая','Пропуск в погранзону, регистрация в МЧС','Трансфер Владикавказ — Кармадон — Владикавказ'];
   const P=[
@@ -729,7 +749,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--soft);text-align:ce
     $('pvFor').textContent=d.f;$('pvDay').textContent=d.d;
     $('nfx').hidden=i===1;document.querySelectorAll('.gt').forEach(g=>{const on=+g.dataset.p===i;g.classList.toggle('off',!on);if(anim&&on){g.classList.remove('hit');void g.offsetWidth;g.classList.add('hit')}});
     if(anim){const card=document.querySelector('.pkc[data-p="'+i+'"] .cnt');countUp(card,+card.dataset.n,900);countUp($('pvP'),+card.dataset.n,900);const v=$('pview');v.classList.remove('sw');void v.offsetWidth;v.classList.add('sw');if(innerWidth<760)v.scrollIntoView({behavior:'smooth',block:'start'})}
-    if($('pkg').selectedIndex!==i){$('pkg').selectedIndex=i;calc()}};
+    if($('pkg').selectedIndex!==i){$('pkg').selectedIndex=i;relabel();calc()}};
   document.querySelector('.pk').addEventListener('click',e=>{const b=e.target.closest('.pkc');if(b)pset(+b.dataset.p,true)});
   $('pkg').addEventListener('change',()=>pset($('pkg').selectedIndex,false));
   pset(0,false);
